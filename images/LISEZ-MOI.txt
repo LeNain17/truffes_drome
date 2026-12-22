@@ -1,0 +1,26 @@
+PHOTOS À AJOUTER DANS CE DOSSIER
+(JPG ou WebP, 1536 px de large environ, moins de 300 Ko chacune : compressez-les, par exemple avec squoosh.app)
+
+Nom du fichier          Où il apparaît                                   Format conseillé
+hero.jpg                grande photo d'accueil (chênes, truffière)       paysage
+yann-chiennes.jpg       section "L'expérience" : Yann et ses chiennes    paysage
+accueil.jpg             09h30 - accueil campagnard (table, vin, pâté)    paysage
+richerenches.jpg        10h00 - marché de Richerenches                   portrait 3:4
+musee.jpg               10h00 - musée du vin et de la truffe             portrait 3:4
+casse-croute.jpg        12h30 - casse-croûte gourmand                    paysage
+cavage.jpg              14h00 - Yann, Telvia et Zorba au cavage          paysage
+lavande.jpg             bandeau large sous le programme (champs de lavande)  panoramique 3:1
+chenes-truffiers.jpg    section "Le terroir" (à gauche)                  paysage
+truffe-noire.jpg        section "Le terroir" (à droite)                  paysage
+yann-telvia-zorba.jpg   section "Yann & ses chiennes" (grande photo)     portrait 4:5
+telvia.jpg              portrait de Telvia                               portrait 4:5
+zorba.jpg               portrait de Zorba                                portrait 4:5
+
+Les photos sont recadrées automatiquement (centre de l'image).
+Tant qu'une photo manque, le site affiche « Photographie à venir » à sa place.
+Si vous utilisez .webp ou .png, changez simplement l'extension dans index.html.
+Vous pouvez réutiliser la même photo sous deux noms (ex. accueil.jpg et casse-croute.jpg).
+
+Pensez aussi à : n'utiliser que des photos dont vous détenez les droits, supprimer les
+données de géolocalisation (EXIF) avant publication, et adapter le texte "alt" dans
+index.html pour décrire fidèlement chaque photo (accessibilité et référencement).
