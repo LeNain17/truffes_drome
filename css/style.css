@@ -1,0 +1,274 @@
+/* ==========================================================
+   TRUFFES DU PARADIS — feuille de style
+   Personnalisation rapide : modifiez les variables ci-dessous.
+   Polices libres (licence OFL) AUTO-HÉBERGÉES dans /fonts :
+   aucun appel à Google Fonts, donc conforme RGPD et compatible CSP.
+   ========================================================== */
+
+@font-face {
+  font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/outfit-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../fonts/outfit-latin-500-normal.woff2") format("woff2");
+}
+
+:root {
+  /* --- Identité visuelle --- */
+  --ivoire: #F5F2EA;   /* fonds clairs, titres sur fond sombre, champs */
+  --brun:   #292C23;   /* en-tête, pied de page, section terroir, textes */
+  --olive:  #62694D;   /* horaires, boutons */
+  --pierre: #E7E3D8;   /* fonds en alternance, emplacements photo */
+  --clair:  #FFFCF5;   /* états actifs (champs), pages légales */
+
+  --line: rgba(41, 44, 35, .2);
+  --line-light: rgba(245, 242, 234, .22);
+
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-sans: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --maxw: 1120px;
+  --header-h: 76px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--brun);
+  background: var(--ivoire);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+p { margin: 0 0 1.2em; }
+
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; margin: 0 0 .6em; letter-spacing: -.005em; }
+h1 { font-size: clamp(2.8rem, 6.6vw, 4.75rem); line-height: 1.02; }
+h2 { font-size: clamp(2rem, 4vw, 3.05rem); line-height: 1.1; }
+h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.1; }
+
+:focus-visible { outline: 3px solid var(--olive); outline-offset: 3px; }
+.site-header :focus-visible, .hero :focus-visible, .section-dark :focus-visible, .site-footer :focus-visible { outline-color: var(--ivoire); }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 200;
+  background: var(--ivoire); color: var(--brun); padding: .6rem 1rem;
+}
+.skip-link:focus { top: 1rem; }
+
+.container { width: min(100% - 2.5rem, var(--maxw)); margin-inline: auto; }
+
+/* ---------- En-tête ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  color: var(--ivoire);
+  background: var(--brun);
+}
+
+.brand { text-decoration: none; display: flex; flex-direction: column; line-height: 1.1; }
+.brand-name { font-family: var(--font-serif); font-size: 1.55rem; letter-spacing: .03em; text-transform: uppercase; }
+.brand-sub { font-size: .6rem; letter-spacing: .26em; text-transform: uppercase; margin-top: .3rem; }
+
+.site-nav ul { list-style: none; display: flex; gap: clamp(1.1rem, 2.6vw, 2.2rem); margin: 0; padding: 0; align-items: center; }
+.site-nav a { text-decoration: none; font-size: .95rem; padding: .4rem 0; border-bottom: 1px solid transparent; color: var(--ivoire); }
+.site-nav a:hover { border-bottom-color: var(--ivoire); }
+
+.nav-toggle { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; position: relative; }
+.nav-toggle-bar, .nav-toggle-bar::before, .nav-toggle-bar::after {
+  content: ""; position: absolute; left: 10px; right: 10px; height: 2px; background: var(--ivoire); transition: transform .25s ease, opacity .25s ease;
+}
+.nav-toggle-bar { top: 21px; }
+.nav-toggle-bar::before { left: 0; right: 0; top: -7px; }
+.nav-toggle-bar::after  { left: 0; right: 0; top: 7px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::before { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::after  { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-block; font: inherit; font-size: .9rem; font-weight: 500; letter-spacing: .02em; text-decoration: none; line-height: 1.2;
+  padding: 1rem 1.9rem; border: 1px solid var(--olive); background: var(--olive); color: var(--ivoire); border-radius: 0; cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.btn:hover { background: var(--brun); border-color: var(--brun); }
+.hero .btn:hover { background: var(--ivoire); border-color: var(--ivoire); color: var(--brun); }
+.btn-outline { background: transparent; color: var(--brun); border-color: var(--brun); }
+.btn-outline:hover { background: var(--brun); color: var(--ivoire); }
+.btn[disabled] { opacity: .6; cursor: wait; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; min-height: min(86svh, 760px); display: grid; place-items: center; text-align: center;
+  color: var(--ivoire); background: var(--brun); overflow: hidden;
+}
+.hero-img { color: transparent; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(rgba(41,44,35,.5), rgba(41,44,35,.62)); }
+.hero-inner { position: relative; width: min(100% - 2.5rem, 860px); padding: 5rem 0; }
+.eyebrow { font-size: .7rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; margin-bottom: 1.6rem; }
+.lead { font-size: 1.05rem; max-width: 40rem; margin: 0 auto; color: var(--ivoire); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 2.2rem 0 1.6rem; }
+.hero-note { font-size: .95rem; margin: 0; }
+
+/* ---------- Sections : alternance ivoire / pierre / brun ---------- */
+.section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
+.section-ivory { background: var(--ivoire); }
+.section-sand  { background: var(--pierre); }
+.section-dark  { background: var(--brun); color: var(--ivoire); }
+.kicker { font-size: .7rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 1.4rem; color: inherit; }
+.section-head { max-width: 40rem; margin-bottom: 3rem; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+
+/* ---------- Photos (avec repli « Photographie à venir ») ---------- */
+.media { margin: 0; position: relative; overflow: hidden; background: var(--pierre); aspect-ratio: 3 / 2; }
+.media img { width: 100%; height: 100%; object-fit: cover; }
+.media-tall { aspect-ratio: 11 / 10; }
+.media-portrait { aspect-ratio: 4 / 5; }
+.media figcaption { display: none; }
+.media figcaption.keep {
+  display: block; position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem .8rem;
+  font-family: var(--font-serif); font-size: 1.4rem; color: var(--ivoire);
+  background: linear-gradient(to top, rgba(41,44,35,.75), transparent);
+}
+
+.media.is-missing {
+  display: grid; place-content: center; justify-items: center; gap: .7rem; text-align: center; padding: 1rem;
+  border: 1px solid var(--line);
+}
+.media.is-missing::before { content: "Photographie à venir"; font-size: .68rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+.media.is-missing img { display: none; }
+.media.is-missing figcaption, .media.is-missing figcaption.keep {
+  display: block; position: static; padding: 0; background: none;
+  font-family: var(--font-serif); font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.2; color: var(--brun);
+}
+.section-sand .media { background: transparent; }
+.section-sand .media.is-missing { background: transparent; }
+.section-dark .media { background: rgba(245,242,234,.06); }
+.section-dark .media.is-missing { border-color: var(--line-light); }
+.section-dark .media.is-missing figcaption { color: var(--ivoire); }
+
+/* ---------- Programme : alternance texte/image ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "time media" "body media";
+  column-gap: clamp(2rem, 6vw, 5rem);
+  row-gap: .2rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.step:nth-child(even) { grid-template-areas: "media time" "media body"; }   /* inversion : image à gauche */
+
+.step-time  { grid-area: time; align-self: end;   font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.2rem); line-height: 1; color: var(--olive); }
+.step-body  { grid-area: body; align-self: start; }
+.step-body h3 { margin: .5rem 0 .6rem; }
+.step-body p { margin: 0; max-width: 34rem; }
+.step-media { grid-area: media; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.duo .media { aspect-ratio: 3 / 4; }
+
+.banner { aspect-ratio: 3 / 1; margin-top: 1.5rem; }
+
+/* ---------- Terroir ---------- */
+.terroir-head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; margin-bottom: 3rem; }
+.terroir-head h2 { margin: 0; }
+.terroir-head p { margin: 0; color: var(--ivoire); }
+.terroir-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+/* ---------- Yann & ses chiennes ---------- */
+.dogs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 440px; margin-top: 2rem; }
+.dogs .media { aspect-ratio: 4 / 5; }
+
+/* ---------- Réservation ---------- */
+.split-form { align-items: start; }
+.price { font-family: var(--font-serif); font-size: clamp(3.2rem, 6vw, 4.6rem); line-height: 1; margin: 1.4rem 0 .5rem; }
+.price-sub { font-size: .7rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 1.6rem; }
+
+.form { color: var(--brun); }
+.field { margin-bottom: 1.1rem; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form label { display: block; font-size: .85rem; margin-bottom: .4rem; }
+.optional { font-size: .85em; }
+.form input, .form textarea {
+  width: 100%; font: inherit; font-size: .95rem; color: var(--brun); background: var(--ivoire);
+  border: 1px solid var(--line); border-radius: 0; padding: .85rem 1rem;
+}
+.form ::placeholder { color: rgba(41,44,35,.7); opacity: 1; }
+.form input:focus, .form textarea:focus { outline: none; background: var(--clair); border-color: var(--brun); box-shadow: 0 0 0 3px rgba(98,105,77,.4); }
+.form [aria-invalid="true"] { border-color: #a4321f; }
+.form-legal { font-size: .85rem; margin-top: 1.2rem; }
+.form-status { margin: 1rem 0 0; font-weight: 500; min-height: 1.6em; }
+.form-status.is-ok { color: var(--olive); }
+.form-status.is-error { color: #a4321f; }
+
+/* champ piège anti-robots (invisible pour les humains) */
+.hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Pied de page ---------- */
+.site-footer { background: var(--brun); color: var(--ivoire); padding: 4.5rem 0 2.5rem; font-size: .95rem; }
+.footer-brand { font-family: var(--font-serif); font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.05; text-transform: uppercase; margin: 0; }
+.footer-sub { font-size: .6rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; margin: .8rem 0 2rem; }
+.footer-line { margin: 0 0 1.1rem; }
+.site-footer a { color: var(--ivoire); }
+.copyright { font-size: .8rem; margin: 3rem 0 0; opacity: .8; }
+
+/* ---------- Pages légales ---------- */
+.legal { padding: 3.5rem 0 5rem; background: var(--clair); }
+.legal .container { max-width: 760px; }
+.legal h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+.legal h2 { font-size: 1.8rem; margin-top: 2em; }
+.legal .back { display: inline-block; margin-bottom: 2rem; color: var(--olive); }
+.legal .todo { background: #fff3cd; padding: 0 .3em; }   /* repère de travail, à retirer une fois complété */
+
+/* ---------- Animations d'apparition ---------- */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .btn { transition: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .nav-toggle { display: block; }
+  .site-nav {
+    position: fixed; inset: var(--header-h) 0 auto 0; background: var(--brun);
+    padding: 1.2rem 1.5rem 2rem; border-top: 1px solid var(--line-light);
+    transform: translateY(-120%); visibility: hidden; transition: transform .3s ease, visibility .3s;
+  }
+  .site-nav.is-open { transform: none; visibility: visible; }
+  .site-nav ul { flex-direction: column; align-items: flex-start; gap: .3rem; }
+  .site-nav a { display: block; padding: .8rem 0; font-size: 1.05rem; }
+
+  .split, .terroir-head, .terroir-gallery { grid-template-columns: 1fr; }
+  .terroir-gallery { gap: 1rem; }
+
+  /* Programme : une seule colonne, ordre heure → texte → image pour toutes les étapes */
+  .step, .step:nth-child(even) { grid-template-columns: 1fr; grid-template-areas: "time" "body" "media"; }
+  .step-media { margin-top: 1.4rem; }
+  .banner { aspect-ratio: 16 / 9; }
+  .field-row { grid-template-columns: 1fr; }
+  .media-portrait { aspect-ratio: 4 / 3; }
+  .actions .btn { min-width: min(100%, 17rem); text-align: center; }
+}
